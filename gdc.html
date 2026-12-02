@@ -1,0 +1,3258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff Attendance Register — Global Degree College (2026–27)</title>
+  <style>
+    :root {
+      --ink: #1d2733;
+      --mut: #66707d;
+      --line: #d8dde3;
+      --bg: #f1f3f5;
+      --pri: #14395b;
+      --soft: #e9eff5;
+      --acc: #c8861a;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 var(--font)
+    }
+
+    header.top {
+      background: var(--pri);
+      color: #fff;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--acc);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    header h1 {
+      margin: 0;
+      font: 700 21px Georgia, serif;
+      letter-spacing: .3px
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      opacity: .85
+    }
+
+    .badge {
+      border: 1px solid rgba(255, 255, 255, .45);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 12.5px
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      padding: 0 16px
+    }
+
+    nav button {
+      border: 0;
+      background: none;
+      padding: 13px 15px;
+      font: 600 13px var(--font);
+      color: var(--mut);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap
+    }
+
+    nav button.on {
+      color: var(--pri);
+      border-color: var(--acc)
+    }
+
+    nav button:hover {
+      color: var(--pri)
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    .bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px
+    }
+
+    .sp {
+      flex: 1
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 16px
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font: 700 17px Georgia, serif
+    }
+
+    .note {
+      color: var(--mut);
+      font-size: 12.5px;
+      margin: 2px 0 12px
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.on {
+      display: block
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end
+    }
+
+    .fld {
+      display: flex;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .fld label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mut)
+    }
+
+    input,
+    select {
+      font: 13px var(--font);
+      padding: 6px 8px;
+      border: 1px solid #bcc4cd;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      min-width: 0
+    }
+
+    input:focus,
+    select:focus,
+    button:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 1px
+    }
+
+    .btn {
+      font: 600 12.5px var(--font);
+      padding: 7px 13px;
+      border: 1px solid #9aa5b1;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer
+    }
+
+    .btn:hover {
+      border-color: var(--pri);
+      color: var(--pri)
+    }
+
+    .btn.pri {
+      background: var(--pri);
+      border-color: var(--pri);
+      color: #fff
+    }
+
+    .btn.pri:hover {
+      opacity: .92;
+      color: #fff
+    }
+
+    .btn.dng {
+      color: #a12020;
+      border-color: #c98a8a
+    }
+
+    .btn.sm {
+      padding: 3px 8px;
+      font-size: 12px
+    }
+
+    .sc-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      max-height: 75vh
+    }
+
+    table.sc {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff
+    }
+
+    .sc th,
+    .sc td {
+      border: 1px solid var(--line);
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 12.5px;
+      white-space: nowrap
+    }
+
+    .sc th {
+      background: var(--soft);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      font-weight: 700
+    }
+
+    .sc tbody tr:nth-child(even) {
+      background: #fafbfc
+    }
+
+    .sc td.l,
+    .sc th.l,
+    .sc td:nth-child(2) {
+      text-align: left
+    }
+
+    .sc input.l {
+      text-align: left;
+      width: 100%
+    }
+
+    .sc td input,
+    .sc td select {
+      border-color: transparent;
+      background: transparent;
+      width: 100%
+    }
+
+    .sc td input:hover,
+    .sc td select:hover {
+      border-color: #bcc4cd
+    }
+
+    .sc td input[type=time] {
+      width: 105px
+    }
+
+    .sc td input[type=date] {
+      width: 130px
+    }
+
+    .sc td.nm {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 1;
+      font-weight: 600
+    }
+
+    .hl {
+      background: #d9dde2 !important
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--mut);
+      padding: 18px !important
+    }
+
+    .chip {
+      display: inline-block;
+      min-width: 30px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    .cP {
+      background: #dff3e4;
+      color: #116a31
+    }
+
+    .cA {
+      background: #fbe0dd;
+      color: #a3231a
+    }
+
+    .cHD {
+      background: #fdeccb;
+      color: #8a5200
+    }
+
+    .cL {
+      background: #dbe8fb;
+      color: #1e4e9a
+    }
+
+    .cOD {
+      background: #e9e0f8;
+      color: #5b32a3
+    }
+
+    .cH,
+    .cN {
+      color: #99a2ad
+    }
+
+    td.g {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    td.g.cur {
+      outline: 2px solid var(--acc);
+      outline-offset: -2px
+    }
+
+    .ok {
+      color: #116a31;
+      font-weight: 700
+    }
+
+    .mid {
+      color: #9a6200;
+      font-weight: 700
+    }
+
+    .low {
+      color: #a3231a;
+      font-weight: 700
+    }
+
+    .warn {
+      color: #a3231a
+    }
+
+    .dayhead {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 8px
+    }
+
+    .dayhead h3 {
+      margin: 0;
+      font: 700 15px Georgia, serif
+    }
+
+    .legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+      font-size: 12px
+    }
+
+    .legend span {
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--soft)
+    }
+
+    #pr {
+      display: none
+    }
+
+    .pg {
+      font-family: Arial, sans-serif;
+      color: #000;
+      background: #fff
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 8mm
+    }
+
+    @media print {
+
+      html,
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .scr {
+        display: none !important;
+      }
+
+      #pr {
+        display: block !important;
+        width: 100%;
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      .pg {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        font-family: Arial, sans-serif;
+        color: #000;
+        background: #fff;
+      }
+
+      .pg:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .ph {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1.2pt solid #000;
+        padding-bottom: 2pt;
+        margin-bottom: 3pt;
+        font-size: 9pt
+      }
+
+      .rg {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed
+      }
+
+      .rg th,
+      .rg td {
+        border: .5pt solid #000;
+        text-align: center;
+        padding: 1pt 0;
+        font-size: 7pt;
+        overflow: hidden;
+        white-space: nowrap
+      }
+
+      .rg th {
+        background: #e4e4e4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact
+      }
+
+      .rg thead {
+        display: table-header-group
+      }
+
+      .rg tr {
+        page-break-inside: avoid
+      }
+
+      .rg td:nth-child(2),
+      .rg th:nth-child(2) {
+        text-align: left;
+        padding-left: 1mm
+      }
+
+      .rg tr.ts td {
+        font-size: 5.6pt;
+        line-height: 1.15
+      }
+
+      .rg .hl {
+        background: #d0d0d0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact
+      }
+
+      .rg.au {
+        table-layout: auto
+      }
+
+      .rg.au td {
+        white-space: normal;
+        padding: 2pt
+      }
+
+      .lg {
+        font-size: 7pt;
+        margin-top: 3pt
+      }
+
+      .sg {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 14pt;
+        font-size: 8pt
+      }
+
+      .sg span {
+        border-top: .6pt solid #000;
+        width: 30%;
+        text-align: center;
+        padding-top: 2pt
+      }
+
+      .cv {
+        text-align: center;
+        padding-top: 20mm
+      }
+
+      .cv h1 {
+        font: 700 26pt Georgia, serif;
+        margin: 0
+      }
+
+      .cv h2 {
+        font: 700 18pt Georgia, serif;
+        margin: 14pt 0 4pt
+      }
+
+      .cv table {
+        margin: 16pt auto;
+        width: 75%
+      }
+    }
+
+    /* =========================================================
+   BULK IN/OUT TIME MANAGEMENT
+========================================================= */
+
+    .bulk-time-card {
+      border-left: 4px solid var(--pri);
+    }
+
+    .bulk-time-card h2 {
+      color: var(--pri);
+    }
+
+    .bulk-time-card .grid {
+      margin-top: 12px;
+    }
+
+    .bulk-custom-range[hidden] {
+      display: none !important;
+    }
+
+    #bulkTimeMessage {
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    #bulkTimeMessage.success {
+      color: #116a31;
+      background: #e7f5eb;
+      border: 1px solid #b9dfc3;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    #bulkTimeMessage.error {
+      color: #a3231a;
+      background: #fbe9e7;
+      border: 1px solid #e8c0bc;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scr">
+    <header class="top">
+      <div>
+        <h1>Global Degree College</h1>
+        <p>Jagdish Krishna Educational Society, Bhiwandi, Maharashtra</p>
+      </div>
+      <div class="badge">Staff Attendance Register · A.Y. 2026–27</div>
+    </header>
+    <nav id="nav"><button data-v="cover" class="on">Cover</button><button data-v="staff">Staff &amp;
+        shifts</button><button data-v="att">Attendance</button><button data-v="annual">Annual summary</button><button
+        data-v="leave">Leave / on-duty</button><button data-v="print">Print register</button></nav>
+    <main>
+      <div class="bar"><input id="q" placeholder="Search staff by name, ID, department…" size="34"><span
+          class="sp"></span><button class="btn" id="bExp">Export backup</button><button class="btn" id="bImp">Import
+          backup</button><input type="file" id="fImp" accept="application/json" hidden><button class="btn dng"
+          id="bRst">Reset selected month</button></div>
+
+      <section class="view card on" id="v-cover">
+        <h2>Register details</h2>
+        <p class="note">These details appear on the printed cover page.</p>
+        <div class="grid" id="meta"></div>
+      </section>
+
+      <section class="view" id="v-staff">
+        <div class="card">
+          <h2>Shift timings and attendance rules</h2>
+          <p class="note">Default In/Out time for each staff category, and the rules used to decide Present, Half Day
+            and Absent automatically. A staff member's own In/Out time (table below) overrides the category default.</p>
+          <div class="grid" id="rules"></div>
+        </div>
+        <div class="card">
+          <h2>Staff master</h2>
+          <div class="bar"><button class="btn pri" id="bAdd">+ Add staff</button><span id="cnt" class="note"></span>
+          </div>
+          <div class="sc-wrap">
+            <table class="sc">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Employee ID</th>
+                  <th>Name of staff</th>
+                  <th>Category</th>
+                  <th>Designation</th>
+                  <th>Department</th>
+                  <th>Joining date</th>
+                  <th>Employment</th>
+                  <th title="Blank = category default">In time</th>
+                  <th title="Blank = category default">Out time</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="staffBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-att">
+        <div class="card">
+          <h2>Monthly attendance</h2>
+          <div class="bar">
+            <div class="fld"><label>Month</label><select id="mSel"></select></div>
+            <div class="fld"><label>Holidays (dates, e.g. 15, 26)</label><input id="hol"
+                placeholder="Sundays are automatic"></div>
+            <div class="fld"><label>Working days</label><b id="wdInfo" style="padding:6px 0"></b></div>
+          </div>
+          <div class="dayhead"><button class="btn sm" id="dPrev">‹ Prev</button><select id="dSel"></select><button
+              class="btn sm" id="dNext">Next ›</button>
+            <h3 id="dayTitle"></h3><span class="sp"></span><button class="btn sm" id="fillAll">Fill default times (blank
+              rows)</button><button class="btn sm dng" id="clrDay">Clear this day</button>
+          </div>
+          <div class="sc-wrap">
+            <table class="sc">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Staff</th>
+                  <th>Shift</th>
+                  <th>In time</th>
+                  <th>Out time</th>
+                  <th>Override</th>
+                  <th>Hours</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dailyBody"></tbody>
+            </table>
+          </div>
+          <p class="note">Enter In and Out time. Status is automatic: full hours → P, half-day hours → HD, otherwise A.
+            Days up to today with no entry count as Absent; approved leave entries appear as L or OD. Use Override only
+            to force a status.</p>
+          <h2 style="margin-top:20px">Monthly register</h2>
+          <p class="note">Click any cell to open that date above.</p>
+          <div class="sc-wrap">
+            <table class="sc" id="grid"></table>
+          </div>
+          <div class="legend"><span class="cP">P Present</span><span class="cA">A Absent</span><span class="cHD">HD Half
+              day</span><span class="cL">L Leave</span><span class="cOD">OD On duty</span><span>Grey = Sunday /
+              holiday</span></div>
+        </div>
+        <!-- BULK ATTENDANCE MARKING -->
+        <div class="card bulk-card">
+          <h3>Bulk Attendance Marking</h3>
+          <p>Select a staff member, date range and attendance status.</p>
+
+          <div class="bulk-fields">
+            <div class="fld">
+              <label>Staff Member</label>
+              <select id="bulkStaff">
+                <option value="">Select Staff</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <label>From Date</label>
+              <input type="date" id="bulkFrom">
+            </div>
+
+            <div class="fld">
+              <label>To Date</label>
+              <input type="date" id="bulkTo">
+            </div>
+
+            <div class="fld">
+              <label>Attendance Status</label>
+              <select id="bulkStatus">
+                <option value="P">Present (P)</option>
+                <option value="A">Absent (A)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn" id="applyBulk">
+            Apply Attendance
+          </button>
+
+          <div id="bulkMessage"></div>
+        </div>
+        <!-- BULK IN/OUT TIME MANAGEMENT -->
+        <div class="card bulk-time-card">
+
+          <h2>Bulk In/Out Time Management</h2>
+
+          <p class="note">
+            Update default In/Out timings for all staff or a specific employee
+            across the selected month, complete year or custom date range.
+          </p>
+
+          <div class="grid">
+
+            <div class="fld">
+              <label>Staff Selection</label>
+              <select id="bulkTimeStaff">
+                <option value="all">All Staff Members</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <label>Date Range</label>
+              <select id="bulkTimePeriod">
+                <option value="current">Current Selected Month</option>
+                <option value="year">All 12 Months (Academic Year)</option>
+                <option value="custom">Specific Date Range</option>
+              </select>
+            </div>
+
+            <div class="fld bulk-custom-range" hidden>
+              <label>From Date</label>
+              <input type="date" id="bulkTimeFrom">
+            </div>
+
+            <div class="fld bulk-custom-range" hidden>
+              <label>To Date</label>
+              <input type="date" id="bulkTimeTo">
+            </div>
+
+            <div class="fld">
+              <label>Existing Time Records</label>
+              <select id="bulkTimeMode">
+                <option value="blank">Fill blank times only</option>
+                <option value="overwrite">Overwrite all existing times</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="note" style="margin-top:12px">
+            <b>Timing source:</b> Individual staff timings take priority.
+            Otherwise, the applicable Teaching / Non-Teaching default timings
+            will be used.
+          </div>
+
+          <div class="bar" style="margin-top:14px">
+
+            <button class="btn pri" type="button" id="applyBulkTime">
+              Update In/Out Times
+            </button>
+
+            <button class="btn" type="button" id="resetBulkTime">
+              Reset Filters
+            </button>
+
+          </div>
+
+          <div id="bulkTimeMessage" aria-live="polite"></div>
+
+        </div>
+      </section>
+
+      <section class="view" id="v-annual">
+        <div class="card">
+          <h2>Annual summary 2026–27</h2>
+          <p class="note">Month columns show attendance % (P + OD + ½ HD, over days counted so far). Updates
+            automatically.</p>
+          <div class="sc-wrap" id="annual"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-leave">
+        <div class="card">
+          <h2>Leave / on-duty record</h2>
+          <p class="note">Entries with type OD show as OD in the register; every other type shows as L. Days are
+            calculated from the From and To dates.</p>
+          <div class="bar"><button class="btn pri" id="bLv">+ Add entry</button></div>
+          <div class="sc-wrap">
+            <table class="sc">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Application date</th>
+                  <th>Staff</th>
+                  <th>Type</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Days</th>
+                  <th>Reason</th>
+                  <th>Approved by</th>
+                  <th>Remarks</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="lvBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="view" id="v-print">
+        <div class="card">
+          <h2>Print register</h2>
+          <p class="note">Each month prints on a single landscape A4 page (more only if there are many staff). Totals
+            are printed in the same table, so no extra summary page is needed.</p>
+          <div class="grid">
+            <div class="fld"><label>Period</label><select id="pSc"></select></div>
+            <div class="fld"><label>Show</label><select id="pF">
+                <option value="All">All codes (P, A, HD, L, OD)</option>
+                <option value="P">Only P (present)</option>
+                <option value="A">Only A (absent)</option>
+              </select></div>
+            <div class="fld"><label>Staff group</label><select id="pG">
+                <option>All</option>
+                <option>Teaching</option>
+                <option>Non-Teaching</option>
+              </select></div>
+            <div class="fld"><label>&nbsp;</label><label style="font-size:13px;color:var(--ink)"><input type="checkbox"
+                  id="pTs"> Include In / Out timestamps</label></div>
+          </div>
+          <div class="bar" style="margin-top:14px"><label><input type="checkbox" id="pCv"> Cover
+              page</label><label><input type="checkbox" id="pAn"> Annual summary</label><label><input type="checkbox"
+                id="pLv"> Leave / on-duty record</label><span class="sp"></span><button class="btn pri"
+              id="doPrint">Print register</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="pr"></div>
+
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================
+         1. CONFIGURATION & DEFAULT DATA
+      ========================================================= */
+
+      const KEY = "gdc_attendance_register_v2";
+      const OLD = "gdc_attendance_register_v1";
+      const COLLEGE = "GLOBAL DEGREE COLLEGE";
+
+      const MN = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      const DW = "SMTWTFS";
+      const DOWN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      const EMP = [
+        "Permanent", "Full-Time", "Part-Time", "CHB", "Contract", "Visiting"
+      ];
+
+      const MONTHS = Array.from({ length: 12 }, (_, i) => {
+        const m = (3 + i) % 12 + 1;
+        const y = m >= 4 ? 2026 : 2027;
+        return {
+          key: y + "-" + String(m).padStart(2, "0"),
+          label: MN[m - 1] + " " + y,
+          y, m
+        };
+      });
+
+      const defData = () => ({
+        meta: {},
+        staff: [],
+        att: {},
+        hol: {},
+        leave: [],
+        set: {
+          shift: {
+            Teaching: { i: "09:00", o: "16:00" },
+            "Non-Teaching": { i: "09:30", o: "17:00" }
+          },
+          grace: 15,
+          fullH: 6,
+          halfH: 3
+        }
+      });
+
+      /* =========================================================
+         2. DATA VALIDATION & MIGRATION
+      ========================================================= */
+
+      function merge(d, p) {
+        if (!p || typeof p !== "object") return d;
+
+        if (p.meta && typeof p.meta === "object" && !Array.isArray(p.meta))
+          d.meta = { ...d.meta, ...p.meta };
+
+        if (Array.isArray(p.staff))
+          d.staff = p.staff.filter(s => s && typeof s === "object").map(s => ({
+            ...s,
+            id: String(s.id || uid("st")),
+            cat: d.set.shift[s.cat] ? s.cat : "Teaching"
+          }));
+
+        if (p.att && typeof p.att === "object" && !Array.isArray(p.att))
+          d.att = p.att;
+
+        if (p.hol && typeof p.hol === "object" && !Array.isArray(p.hol))
+          d.hol = p.hol;
+
+        if (Array.isArray(p.leave))
+          d.leave = p.leave.filter(x => x && typeof x === "object");
+
+        if (p.set && typeof p.set === "object") {
+          const incoming = p.set;
+          d.set = {
+            ...d.set,
+            ...incoming,
+            shift: {
+              ...d.set.shift,
+              ...(incoming.shift || {})
+            }
+          };
+
+          ["Teaching", "Non-Teaching"].forEach(c => {
+            d.set.shift[c] = {
+              ...defData().set.shift[c],
+              ...(d.set.shift[c] || {})
+            };
+          });
+
+          d.set.grace = Math.max(0, Number(d.set.grace) || 0);
+          d.set.fullH = Math.max(0, Number(d.set.fullH) || 0);
+          d.set.halfH = Math.max(0, Number(d.set.halfH) || 0);
+        }
+
+        return d;
+      }
+
+      function fromV1(o) {
+        const d = merge(defData(), {
+          meta: o.meta,
+          staff: o.staff,
+          leave: o.leave
+        });
+
+        for (const mk in o.attendance || {}) {
+          d.att[mk] = {};
+
+          for (const id in o.attendance[mk]) {
+            const old = o.attendance[mk][id];
+            const r = {};
+
+            for (const k in old) {
+              if (k === "remark") {
+                r.remark = old[k];
+              } else if (old[k]) {
+                r[k] = { c: old[k] };
+              }
+            }
+
+            d.att[mk][id] = r;
+          }
+        }
+
+        return d;
+      }
+
+      function load() {
+        try {
+          let raw = localStorage.getItem(KEY);
+
+          if (raw) {
+            return merge(defData(), JSON.parse(raw));
+          }
+
+          raw = localStorage.getItem(OLD);
+
+          if (raw) {
+            const migrated = fromV1(JSON.parse(raw));
+            localStorage.setItem(KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        } catch (e) {
+          console.error("Attendance data loading error:", e);
+          alert("Could not load saved attendance data. Please check your backup.");
+        }
+
+        return defData();
+      }
+
+      let D = load();
+
+      /* =========================================================
+         3. COMMON HELPERS
+      ========================================================= */
+
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+
+      const pad = n => String(n).padStart(2, "0");
+
+      const esc = v => v == null ? "" : String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+      const uid = p =>
+        p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+      const now = new Date();
+
+      const TODAY =
+        now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+      const dim = mo => new Date(mo.y, mo.m, 0).getDate();
+
+      const dow = (mo, d) => new Date(mo.y, mo.m - 1, d).getDay();
+
+      const mOf = k => MONTHS.find(x => x.key === k);
+
+      const iso = (mo, d) => mo.key + "-" + pad(d);
+
+      const tm = t => {
+        if (!t || !/^\d{2}:\d{2}$/.test(t)) return null;
+        const [h, m] = t.split(":").map(Number);
+        if (h > 23 || m > 59) return null;
+        return h * 60 + m;
+      };
+
+      const fmtP = (p, n) => p == null ? "–" : p.toFixed(n) + (n ? "%" : "");
+
+      const pc = p => p == null ? "" : p >= 90 ? "ok" : p >= 75 ? "mid" : "low";
+
+      const dd = (a, b) =>
+        Math.round((new Date(b) - new Date(a)) / 864e5) + 1;
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(D));
+        } catch (e) {
+          console.error(e);
+          alert("Could not save data. Please export a backup immediately.");
+        }
+      }
+
+      function validMonth() {
+        return mOf(cm) || MONTHS[0];
+      }
+
+      /* =========================================================
+         4. CALENDAR & STAFF HELPERS
+      ========================================================= */
+
+      const hols = mo => new Set(
+        (D.hol[mo.key] || "")
+          .split(/[,\s]+/)
+          .map(Number)
+          .filter(n => Number.isInteger(n) && n >= 1 && n <= dim(mo))
+      );
+
+      const working = (mo, d, H) =>
+        dow(mo, d) !== 0 && !H.has(d);
+
+      const wdays = mo => {
+        const H = hols(mo);
+        let c = 0;
+        for (let d = 1; d <= dim(mo); d++) {
+          if (working(mo, d, H)) c++;
+        }
+        return c;
+      };
+
+      const rec = (mk, id, d) =>
+        (((D.att[mk] || {})[id] || {})[d] || {});
+
+      function shift(s) {
+        const category = D.set.shift[s.cat] || D.set.shift.Teaching;
+        return {
+          i: tm(s.inT) != null ? s.inT : category.i,
+          o: tm(s.outT) != null ? s.outT : category.o
+        };
+      }
+
+      const leaveOf = (id, dt) =>
+        D.leave.find(l =>
+          l.staffId === id &&
+          l.from &&
+          dt >= l.from &&
+          dt <= (l.to || l.from)
+        );
+
+      /* =========================================================
+         5. ATTENDANCE STATUS ENGINE
+      =========================================================
+      
+         P  = Present
+         A  = Absent
+         HD = Half Day
+         L  = Leave
+         OD = On Duty
+         H  = Holiday / Sunday
+      
+         IMPORTANT:
+         - Default past/current working day = P
+         - Future working day = blank
+         - HD is MANUAL ONLY
+         - In/Out times do not automatically change status
+         - Manual status overrides automatic status
+      ========================================================= */
+
+      function status(mo, s, d, H) {
+
+        const dt = iso(mo, d);
+        const r = rec(mo.key, s.id, d);
+
+        // Staff joining date
+        if (s.join && dt < s.join) return "";
+
+        // Sunday / holiday
+        if (!working(mo, d, H)) {
+          return r.c || "H";
+        }
+
+        // Manual attendance selection has priority
+        if (["P", "A", "HD", "L", "OD"].includes(r.c)) {
+          return r.c;
+        }
+
+        // Automatic leave / on-duty record
+        const leave = leaveOf(s.id, dt);
+
+        if (leave) {
+          return /^OD/i.test(leave.type || "") ? "OD" : "L";
+        }
+
+        // Default attendance
+        // Past and current working days = PRESENT
+        // Future working days = NOT COUNTED
+
+        return "";
+      }
+
+      /* =========================================================
+         6. ATTENDANCE STATISTICS
+      ========================================================= */
+
+      function stats(mo, s) {
+
+        const H = hols(mo);
+        const c = { P: 0, A: 0, HD: 0, L: 0, OD: 0 };
+
+        for (let d = 1; d <= dim(mo); d++) {
+          const v = status(mo, s, d, H);
+          if (c[v] !== undefined) c[v]++;
+        }
+
+        const cnt = c.P + c.A + c.HD + c.L + c.OD;
+        const pe = c.P + c.OD + c.HD * .5;
+
+        return {
+          c,
+          cnt,
+          pe,
+          pct: cnt ? pe / cnt * 100 : null
+        };
+      }
+
+      /* =========================================================
+         7. SAVE DAILY ATTENDANCE RECORD
+      ========================================================= */
+
+      function setRec(id, d, k, v) {
+
+        const a = D.att[cm] = D.att[cm] || {};
+        const s = a[id] = a[id] || {};
+        const r = s[d] = s[d] || {};
+
+        if (v) r[k] = v;
+        else delete r[k];
+
+        if (!Object.keys(r).length) {
+          delete s[d];
+        }
+
+        if (!Object.keys(s).length) {
+          delete a[id];
+        }
+
+        if (!Object.keys(a).length) {
+          delete D.att[cm];
+        }
+
+        save();
+      }
+
+      /* =========================================================
+         8. NAVIGATION
+      ========================================================= */
+
+      function show(v) {
+
+        $$("#nav button").forEach(b =>
+          b.classList.toggle("on", b.dataset.v === v)
+        );
+
+        $$(".view").forEach(s =>
+          s.classList.toggle("on", s.id === "v-" + v)
+        );
+
+        if (v === "annual") renderAnnual();
+      }
+
+      $$("#nav button").forEach(b => {
+        b.onclick = () => show(b.dataset.v);
+      });
+
+      /* =========================================================
+         9. REGISTER COVER DETAILS
+      ========================================================= */
+
+      const MF = [
+        ["registerNo", "Register No."],
+        ["department", "Department / section"],
+        ["periodFrom", "Period from"],
+        ["periodTo", "Period to"],
+        ["maintainedBy", "Maintained by"],
+        ["checkedBy", "Checked by"],
+        ["principal", "Principal"]
+      ];
+
+      function renderMeta() {
+
+        $("#meta").innerHTML = MF.map(([k, l]) =>
+          `<div class="fld">
+   <label>${l}</label>
+   <input data-m="${k}" value="${esc(D.meta[k])}">
+  </div>`
+        ).join("");
+
+        $$("[data-m]").forEach(e => {
+          e.oninput = () => {
+            D.meta[e.dataset.m] = e.value;
+            save();
+          };
+        });
+      }
+
+      /* =========================================================
+         10. ATTENDANCE RULES & SHIFT SETTINGS
+      ========================================================= */
+
+      function renderRules() {
+
+        const S = D.set.shift;
+
+        $("#rules").innerHTML =
+
+          ["Teaching", "Non-Teaching"].map(c =>
+            `<div class="fld">
+   <label>${c}: In time</label>
+   <input type="time" data-sh="${c}|i" value="${S[c].i}">
+  </div>
+  <div class="fld">
+   <label>${c}: Out time</label>
+   <input type="time" data-sh="${c}|o" value="${S[c].o}">
+  </div>`
+          ).join("") +
+
+          [
+            ["grace", "Late grace (minutes)"],
+            ["fullH", "Hours needed for Present"],
+            ["halfH", "Hours needed for Half Day"]
+          ].map(([k, l]) =>
+            `<div class="fld">
+   <label>${l}</label>
+   <input type="number" min="0" step="0.5"
+    data-rule="${k}" value="${D.set[k]}">
+  </div>`
+          ).join("");
+
+        $$("[data-sh]").forEach(e => {
+          e.onchange = () => {
+            const [c, k] = e.dataset.sh.split("|");
+            if (e.value) S[c][k] = e.value;
+            save();
+            redraw();
+          };
+        });
+
+        $$("[data-rule]").forEach(e => {
+          e.onchange = () => {
+            D.set[e.dataset.rule] = Math.max(0, +e.value || 0);
+            save();
+            redraw();
+          };
+        });
+      }
+
+      /* =========================================================
+         11. STAFF MASTER
+      ========================================================= */
+
+      const inp = (f, v) =>
+        `<td><input class="l" data-f="${f}" value="${esc(v)}"></td>`;
+
+      function renderStaff() {
+
+        const f = ($("#q").value || "").toLowerCase().trim();
+
+        const list = D.staff.filter(s =>
+          !f ||
+          [s.name, s.empId, s.department, s.designation]
+            .some(x => (x || "").toLowerCase().includes(f))
+        );
+
+        $("#staffBody").innerHTML = list.map((s, i) =>
+          `<tr data-id="${esc(s.id)}">
+   <td>${i + 1}</td>
+   ${inp("empId", s.empId)}
+   ${inp("name", s.name)}
+   <td>
+    <select data-f="cat">
+     ${Object.keys(D.set.shift).map(c =>
+            `<option value="${c}"${s.cat === c ? " selected" : ""}>${c}</option>`
+          ).join("")}
+    </select>
+   </td>
+   ${inp("designation", s.designation)}
+   ${inp("department", s.department)}
+   <td><input type="date" data-f="join" value="${esc(s.join)}"></td>
+   <td>
+    <select data-f="type">
+     ${EMP.map(o =>
+            `<option value="${o}"${s.type === o ? " selected" : ""}>${o}</option>`
+          ).join("")}
+    </select>
+   </td>
+   <td><input type="time" data-f="inT" value="${esc(s.inT)}"></td>
+   <td><input type="time" data-f="outT" value="${esc(s.outT)}"></td>
+   <td><button class="btn sm dng" data-del title="Remove">✕</button></td>
+  </tr>`
+        ).join("") ||
+
+          `<tr><td colspan="11" class="empty">
+  ${D.staff.length ? "No staff match your search." : "No staff yet. Click “+ Add staff” to begin."}
+ </td></tr>`;
+
+        $("#cnt").textContent =
+          D.staff.length + " staff on record. Leave In/Out blank to use category defaults.";
+        renderBulkStaff();
+        $$("#staffBody tr[data-id]").forEach(tr => {
+
+          const s = D.staff.find(x => x.id === tr.dataset.id);
+
+          tr.querySelectorAll("[data-f]").forEach(e => {
+            e.onchange = () => {
+              s[e.dataset.f] = e.value;
+              save();
+              redraw();
+              renderLeave();
+              renderAnnual();
+            };
+          });
+
+          tr.querySelector("[data-del]").onclick = () => {
+
+            if (!confirm("Remove this staff member from the register?")) return;
+
+            D.staff = D.staff.filter(x => x.id !== s.id);
+
+            save();
+            renderStaff();
+            redraw();
+            renderLeave();
+            renderAnnual();
+          };
+        });
+      }
+
+      $("#bAdd").onclick = () => {
+
+        D.staff.push({
+          id: uid("st"),
+          empId: "",
+          name: "",
+          cat: "Teaching",
+          designation: "",
+          department: "",
+          join: "",
+          type: "Permanent",
+          inT: "",
+          outT: ""
+        });
+
+        save();
+        renderStaff();
+        redraw();
+      };
+
+      $("#q").oninput = renderStaff;
+
+      /* =========================================================
+         12. DAILY ATTENDANCE
+      ========================================================= */
+
+      let cm = MONTHS[0].key;
+      let cd = 1;
+
+      {
+        const m = MONTHS.find(x =>
+          x.y === now.getFullYear() &&
+          x.m === now.getMonth() + 1
+        );
+
+        if (m) {
+          cm = m.key;
+          cd = now.getDate();
+        }
+      }
+
+      const redraw = () => {
+        renderDaily();
+        renderGrid();
+        renderAnnual();
+      };
+
+      function updatePrintSelect() {
+
+        const old = $("#pSc").value;
+
+        $("#pSc").innerHTML =
+          `<option value="${cm}">${mOf(cm).label} (selected month)</option>
+   <option value="all">Full year (12 months)</option>`+
+          MONTHS.filter(m => m.key !== cm).map(m =>
+            `<option value="${m.key}">${m.label}</option>`
+          ).join("");
+
+        if (old === "all" || mOf(old)) {
+          $("#pSc").value = old;
+        } else {
+          $("#pSc").value = cm;
+        }
+      }
+
+      function renderAtt() {
+
+        const mo = validMonth();
+
+        $("#mSel").innerHTML = MONTHS.map(m =>
+          `<option value="${m.key}"${m.key === cm ? " selected" : ""}>${m.label}</option>`
+        ).join("");
+
+        cd = Math.min(cd, dim(mo));
+
+        $("#dSel").innerHTML = Array.from({ length: dim(mo) }, (_, i) =>
+          `<option value="${i + 1}"${i + 1 === cd ? " selected" : ""}>
+   ${i + 1} ${DOWN[dow(mo, i + 1)]}
+  </option>`
+        ).join("");
+
+        $("#hol").value = D.hol[cm] || "";
+        $("#wdInfo").textContent =
+          wdays(mo) + " (Sundays and holidays excluded)";
+
+        updatePrintSelect();
+        redraw();
+      }
+
+      $("#mSel").onchange = e => {
+        cm = e.target.value;
+        renderAtt();
+      };
+
+      $("#hol").onchange = e => {
+        D.hol[cm] = e.target.value;
+        save();
+        renderAtt();
+      };
+
+      $("#dSel").onchange = e => {
+        cd = +e.target.value;
+        redraw();
+      };
+
+      const step = n => {
+        const mo = validMonth();
+        cd = Math.max(1, Math.min(dim(mo), cd + n));
+        $("#dSel").value = cd;
+        redraw();
+      };
+
+      $("#dPrev").onclick = () => step(-1);
+      $("#dNext").onclick = () => step(1);
+
+      /* =========================================================
+         13. DAILY ROW STATUS & WORKING HOURS
+      ========================================================= */
+
+      function updateRow(tr) {
+
+        const s = D.staff.find(x => x.id === tr.dataset.id);
+        if (!s) return;
+
+        const mo = validMonth();
+        const r = rec(cm, s.id, cd);
+
+        const v = status(mo, s, cd, hols(mo));
+
+        const a = tm(r.i);
+        const b = tm(r.o);
+
+        let notes = "";
+        let hours = "—";
+
+        if (a !== null && b !== null) {
+
+          if (b > a) {
+            hours = ((b - a) / 60).toFixed(2) + " h";
+          } else {
+            notes = "Out time must be after In time";
+          }
+
+        } else if (a !== null || b !== null) {
+
+          notes = "Incomplete punch record";
+        }
+
+        const sh = shift(s);
+        const start = tm(sh.i);
+
+        if (a !== null && start !== null && a - start > D.set.grace) {
+
+          notes += (notes ? ", " : "") +
+            "Late by " + (a - start) + " min";
+        }
+
+        tr.querySelector(".hrs").textContent = hours;
+
+        tr.querySelector(".st").innerHTML =
+          `<span class="chip c${v || "N"}">
+   ${v && v !== "H" ? v : v === "H" ? "Off" : "—"}
+  </span>`+
+          (notes ? ` <small class="warn">${esc(notes)}</small>` : "");
+      }
+
+      function renderDaily() {
+
+        const mo = validMonth();
+        const H = hols(mo);
+
+        $("#dayTitle").textContent =
+          `${cd} ${MN[mo.m - 1]} ${mo.y}, ${DOWN[dow(mo, cd)]}` +
+          (working(mo, cd, H) ? "" : " (non-working day)");
+
+        $("#dailyBody").innerHTML = D.staff.map((s, i) => {
+
+          const r = rec(cm, s.id, cd);
+          const sh = shift(s);
+
+          return `
+   <tr data-id="${esc(s.id)}">
+    <td>${i + 1}</td>
+    <td class="l">
+     ${esc(s.name || "(unnamed)")}
+     <small style="color:var(--mut)">
+      ${s.cat === "Teaching" ? "T" : "NT"}
+     </small>
+    </td>
+    <td><small>${esc(sh.i)}–${esc(sh.o)}</small></td>
+    <td><input type="time" data-k="i" value="${esc(r.i || "")}"></td>
+    <td><input type="time" data-k="o" value="${esc(r.o || "")}"></td>
+    <td>
+     <select data-k="c">
+      ${["", "P", "A", "HD", "L", "OD"].map(c =>
+            `<option value="${c}"${(r.c || "") === c ? " selected" : ""}>
+        ${c || "Auto"}
+       </option>`
+          ).join("")}
+     </select>
+    </td>
+    <td class="hrs"></td>
+    <td class="st"></td>
+    <td><button class="btn sm" data-def>Use default</button></td>
+   </tr>
+  `;
+        }).join("") ||
+
+          `<tr><td colspan="9" class="empty">
+  No staff yet. Add staff in “Staff &amp; shifts”.
+ </td></tr>`;
+
+        $$("#dailyBody tr[data-id]").forEach(tr => {
+
+          const id = tr.dataset.id;
+
+          tr.querySelectorAll("[data-k]").forEach(e => {
+            e.onchange = () => {
+              setRec(id, cd, e.dataset.k, e.value);
+              updateRow(tr);
+              renderGrid();
+            };
+          });
+
+          tr.querySelector("[data-def]").onclick = () => {
+
+            const sh = shift(D.staff.find(x => x.id === id));
+
+            setRec(id, cd, "i", sh.i);
+            setRec(id, cd, "o", sh.o);
+
+            renderDaily();
+            renderGrid();
+          };
+
+          updateRow(tr);
+        });
+      }
+
+      /* =========================================================
+         14. FILL ALL & CLEAR DAY
+      ========================================================= */
+
+      $("#fillAll").onclick = () => {
+
+        const mo = validMonth();
+
+        if (!working(mo, cd, hols(mo))) {
+          return alert("This date is a Sunday or holiday.");
+        }
+
+        if (!confirm("Apply default In/Out times to eligible staff for this date?")) return;
+
+        D.staff.forEach(s => {
+
+          const r = rec(cm, s.id, cd);
+
+          if (
+            !r.i &&
+            !r.o &&
+            !r.c &&
+            !leaveOf(s.id, iso(mo, cd))
+          ) {
+
+            const sh = shift(s);
+
+            setRec(s.id, cd, "i", sh.i);
+            setRec(s.id, cd, "o", sh.o);
+          }
+        });
+
+        redraw();
+      };
+
+      $("#clrDay").onclick = () => {
+
+        if (!confirm("Clear all In/Out times for this date? Manual statuses and remarks will be preserved.")) return;
+
+        D.staff.forEach(s => {
+
+          const a = D.att[cm];
+          const staff = a && a[s.id];
+          const r = staff && staff[cd];
+
+          if (!r) return;
+
+          delete r.i;
+          delete r.o;
+
+          if (!Object.keys(r).length) delete staff[cd];
+          if (!Object.keys(staff).length) delete a[s.id];
+          if (!Object.keys(a).length) delete D.att[cm];
+        });
+
+        save();
+        redraw();
+      };
+
+      /* =========================================================
+         15. MONTHLY ATTENDANCE GRID
+      ========================================================= */
+
+      function renderGrid() {
+
+        const mo = validMonth();
+        const n = dim(mo);
+        const H = hols(mo);
+        const pcnt = Array(n + 1).fill(0);
+
+        let h = `<thead><tr>
+  <th>Sr</th>
+  <th class="l">Staff name</th>`;
+
+        for (let d = 1; d <= n; d++) {
+
+          h += `<th class="${working(mo, d, H) ? "" : "hl"}">
+   ${d}<br><small>${DW[dow(mo, d)]}</small>
+  </th>`;
+        }
+
+        h += `<th>P</th><th>A</th><th>HD</th>
+     <th>L</th><th>OD</th><th>%</th><th>Remarks</th>
+     </tr></thead>`;
+
+        const rows = D.staff.map((s, i) => {
+
+          const st = stats(mo, s);
+
+          let r = `<tr>
+   <td>${i + 1}</td>
+   <td class="nm">${esc(s.name || "(unnamed)")}</td>`;
+
+          for (let d = 1; d <= n; d++) {
+
+            const v = status(mo, s, d, H);
+            const x = rec(cm, s.id, d);
+
+            if (v === "P") pcnt[d]++;
+
+            const title =
+              x.i || x.o
+                ? (x.i || "--") + " to " + (x.o || "--")
+                : "";
+
+            r += `<td class="g c${v || "N"}${v === "H" ? " hl" : ""}${d === cd ? " cur" : ""}"
+    data-d="${d}" title="${esc(title)}">
+    ${v === "H" ? "" : v}
+   </td>`;
+          }
+
+          const remark = ((D.att[cm] || {})[s.id] || {}).remark || "";
+
+          return r +
+            `<td>${st.c.P}</td>
+    <td>${st.c.A}</td>
+    <td>${st.c.HD}</td>
+    <td>${st.c.L}</td>
+    <td>${st.c.OD}</td>
+    <td class="${pc(st.pct)}">${fmtP(st.pct, 1)}</td>
+    <td><input class="l" data-rm="${esc(s.id)}" value="${esc(remark)}"></td>
+   </tr>`;
+        }).join("");
+
+        let f = `<tr><td colspan="2"><b>Present (P) per day</b></td>`;
+
+        for (let d = 1; d <= n; d++) {
+          f += `<td>${pcnt[d] || ""}</td>`;
+        }
+
+        $("#grid").innerHTML =
+          h +
+          `<tbody>${rows || `<tr><td colspan="${n + 9}" class="empty">No staff yet.</td></tr>`}</tbody>` +
+          (rows ? `<tfoot>${f}<td colspan="7"></td></tr></tfoot>` : "");
+
+        $$("#grid td.g").forEach(td => {
+
+          td.onclick = () => {
+            cd = +td.dataset.d;
+            $("#dSel").value = cd;
+            redraw();
+            $("#dayTitle").scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+          };
+        });
+
+        $$("[data-rm]").forEach(e => {
+
+          e.onchange = () => {
+
+            const a = D.att[cm] = D.att[cm] || {};
+            const s = a[e.dataset.rm] = a[e.dataset.rm] || {};
+
+            if (e.value) s.remark = e.value;
+            else delete s.remark;
+
+            if (!Object.keys(s).length) delete a[e.dataset.rm];
+            if (!Object.keys(a).length) delete D.att[cm];
+
+            save();
+          };
+        });
+      }
+
+      /* =========================================================
+         16. ANNUAL ATTENDANCE SUMMARY
+      ========================================================= */
+
+      const AH = [
+        "Sr", "Staff name",
+        ...MONTHS.map(m => m.label.slice(0, 3) + " " + String(m.y).slice(2)),
+        "P", "A", "HD", "L", "OD", "Days", "%"
+      ];
+
+      function annualRows() {
+
+        return D.staff.map((s, i) => {
+
+          const T = { P: 0, A: 0, HD: 0, L: 0, OD: 0, cnt: 0, pe: 0 };
+
+          const ms = MONTHS.map(mo => {
+
+            const st = stats(mo, s);
+
+            for (const k in st.c) T[k] += st.c[k];
+
+            T.cnt += st.cnt;
+            T.pe += st.pe;
+
+            return fmtP(st.pct, 0);
+          });
+
+          return [
+            i + 1,
+            esc(s.name || "(unnamed)"),
+            ...ms,
+            T.P, T.A, T.HD, T.L, T.OD,
+            T.cnt,
+            fmtP(T.cnt ? T.pe / T.cnt * 100 : null, 1)
+          ];
+        });
+      }
+
+      const T = (cls, head, rows) =>
+        `<table class="${cls}">
+  <thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+  <tbody>
+   ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("") ||
+        `<tr><td colspan="${head.length}">No records.</td></tr>`}
+  </tbody>
+ </table>`;
+
+      function renderAnnual() {
+        $("#annual").innerHTML = T("sc", AH, annualRows());
+      }
+
+      /* =========================================================
+         17. LEAVE & ON-DUTY MANAGEMENT
+      ========================================================= */
+
+      const LC = [
+        ["date", "date"],
+        ["staffId", "sel"],
+        ["type", "text"],
+        ["from", "date"],
+        ["to", "date"],
+        ["days", "num"],
+        ["reason", "text"],
+        ["approvedBy", "text"],
+        ["remarks", "text"]
+      ];
+
+      function renderLeave() {
+
+        const opts = id =>
+          `<option value="">— select —</option>` +
+          D.staff.map(s =>
+            `<option value="${esc(s.id)}"${s.id === id ? " selected" : ""}>
+    ${esc(s.name || "(unnamed)")}
+   </option>`
+          ).join("");
+
+        $("#lvBody").innerHTML = D.leave.map((r, i) =>
+          `<tr data-id="${esc(r.id)}">
+   <td>${i + 1}</td>
+   ${LC.map(([k, t]) =>
+            `<td>${t === "sel"
+              ? `<select data-f="${k}">${opts(r[k])}</select>`
+              : `<input ${t === "text" ? 'class="l"' : ""}
+        type="${t === "num" ? "number" : t}"
+        ${t === "num" ? 'min="0" step="0.5" style="width:60px"' : ""}
+        data-f="${k}" value="${esc(r[k])}"
+        ${k === "type" ? 'placeholder="CL / EL / OD"' : ""}>`
+            }</td>`
+          ).join("")}
+   <td><button class="btn sm dng" data-del>✕</button></td>
+  </tr>`
+        ).join("") ||
+          `<tr><td colspan="11" class="empty">
+  No entries yet. Click “+ Add entry”.
+ </td></tr>`;
+
+        $$("#lvBody tr[data-id]").forEach(tr => {
+
+          const r = D.leave.find(x => x.id === tr.dataset.id);
+
+          tr.querySelectorAll("[data-f]").forEach(e => {
+
+            e.onchange = () => {
+
+              r[e.dataset.f] = e.value;
+
+              if (e.dataset.f === "staffId") {
+                r.staffName =
+                  (D.staff.find(s => s.id === e.value) || {}).name || "";
+              }
+
+              if (e.dataset.f === "from" || e.dataset.f === "to") {
+
+                if (r.from) {
+                  if (!r.to || r.to < r.from) r.to = r.from;
+                  r.days = dd(r.from, r.to);
+                }
+              }
+
+              save();
+              renderLeave();
+              redraw();
+              renderAnnual();
+            };
+          });
+
+          tr.querySelector("[data-del]").onclick = () => {
+
+            if (!confirm("Delete this leave / on-duty entry?")) return;
+
+            D.leave = D.leave.filter(x => x.id !== r.id);
+
+            save();
+            renderLeave();
+            redraw();
+            renderAnnual();
+          };
+        });
+      }
+
+      $("#bLv").onclick = () => {
+
+        D.leave.push({
+          id: uid("lv"),
+          date: "",
+          staffId: "",
+          type: "",
+          from: "",
+          to: "",
+          days: "",
+          reason: "",
+          approvedBy: "",
+          remarks: ""
+        });
+
+        save();
+        renderLeave();
+      };
+
+      /* =========================================================
+         18. BACKUP & RESTORE
+      ========================================================= */
+
+      $("#bExp").onclick = () => {
+
+        const blob = new Blob(
+          [JSON.stringify(D, null, 2)],
+          { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = "GDC_Staff_Attendance_backup_" + TODAY + ".json";
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      $("#bImp").onclick = () => $("#fImp").click();
+
+      $("#fImp").onchange = e => {
+
+        const f = e.target.files[0];
+        if (!f) return;
+
+        const rd = new FileReader();
+
+        rd.onload = () => {
+
+          try {
+
+            const p = JSON.parse(rd.result);
+
+            if (!p || typeof p !== "object" || !Array.isArray(p.staff)) {
+              throw new Error("Invalid backup structure");
+            }
+
+            if (!confirm(
+              "Import this backup? It will REPLACE all current register data."
+            )) return;
+
+            const imported = p.attendance && !p.att
+              ? fromV1(p)
+              : merge(defData(), p);
+
+            D = imported;
+
+            save();
+            init();
+
+            alert("Backup imported successfully.");
+
+          } catch (x) {
+
+            console.error(x);
+            alert("Invalid or corrupted register backup (JSON).");
+          }
+        };
+
+        rd.readAsText(f);
+        e.target.value = "";
+      };
+
+      /* =========================================================
+         19. RESET MONTH
+      ========================================================= */
+
+      $("#bRst").onclick = () => {
+
+        if (!confirm(
+          "Clear ALL attendance entries for " + validMonth().label + "?"
+        )) return;
+
+        delete D.att[cm];
+
+        save();
+        redraw();
+        renderAnnual();
+      };
+
+      /* =========================================================
+         20. PRINT REGISTER
+      ========================================================= */
+
+      const LG =
+        "P Present · A Absent · HD Half day · L Leave · OD On duty · Shaded = Sunday / holiday";
+
+      const SIG = `
+ <div class="sg">
+  <span>Maintained by</span>
+  <span>Checked by</span>
+  <span>Principal</span>
+ </div>
+`;
+
+      function regPage(mo, o) {
+
+        const H = hols(mo);
+        const n = dim(mo);
+
+        const list = D.staff.filter(s =>
+          o.grp === "All" || s.cat === o.grp
+        );
+
+        let h = `
+  <tr>
+   <th style="width:5mm">Sr</th>
+   <th style="width:38mm">Staff name</th>
+   <th style="width:6mm">Cat</th>
+ `;
+
+        for (let d = 1; d <= n; d++) {
+
+          h += `<th class="${working(mo, d, H) ? "" : "hl"}">
+   ${d}<br>${DW[dow(mo, d)]}
+  </th>`;
+        }
+
+        h += ["P", "A", "HD", "L", "OD", "%"]
+          .map(x => `<th style="width:7mm">${x}</th>`)
+          .join("") + "</tr>";
+
+        const rows = list.map((s, i) => {
+
+          const st = stats(mo, s);
+
+          let r = `
+   <tr class="${o.ts ? "ts" : ""}">
+    <td>${i + 1}</td>
+    <td>${esc(s.name)}</td>
+    <td>${s.cat === "Teaching" ? "T" : "NT"}</td>
+  `;
+
+          for (let d = 1; d <= n; d++) {
+
+            const v = status(mo, s, d, H);
+            const x = rec(mo.key, s.id, d);
+
+            let t = "";
+
+            if (v && v !== "H" && (o.f === "All" || o.f === v)) {
+
+              t = o.ts && (x.i || x.o)
+                ? `${esc(x.i || "--")}<br>${esc(x.o || "--")}`
+                : v;
+            }
+
+            r += `<td class="${v === "H" ? "hl" : ""}">${t}</td>`;
+          }
+
+          return r +
+            `<td>${st.c.P}</td>
+    <td>${st.c.A}</td>
+    <td>${st.c.HD}</td>
+    <td>${st.c.L}</td>
+    <td>${st.c.OD}</td>
+    <td>${fmtP(st.pct, 0)}</td>
+   </tr>`;
+        }).join("") ||
+          `<tr><td colspan="${n + 9}">No staff.</td></tr>`;
+
+        const sub = o.f === "P" ? " — Present only" :
+          o.f === "A" ? " — Absent only" :
+            o.f === "HD" ? " — Half Day only" :
+              o.f === "L" ? " — Leave only" :
+                o.f === "OD" ? " — On Duty only" : "";
+
+        return `
+  <section class="pg">
+   <div class="ph">
+    <b>${COLLEGE}: Staff Attendance Register, ${mo.label}${sub}</b>
+    <span>
+     Group: ${o.grp} · Working days: ${wdays(mo)}
+     ${D.meta.registerNo ? " · Reg. No. " + esc(D.meta.registerNo) : ""}
+    </span>
+   </div>
+
+   <table class="rg">
+    <thead>${h}</thead>
+    <tbody>${rows}</tbody>
+   </table>
+
+   <div class="lg">
+    ${LG}${o.ts ? " · Cells show In (top) and Out (bottom) time" : ""}
+   </div>
+
+   ${SIG}
+  </section>
+ `;
+      }
+
+      function coverPage() {
+
+        const m = D.meta;
+
+        return `
+  <section class="pg cv">
+   <h1>${COLLEGE}</h1>
+   <div>Jagdish Krishna Educational Society, Bhiwandi, Maharashtra</div>
+   <h2>STAFF ATTENDANCE REGISTER</h2>
+   <div>Teaching &amp; Non-Teaching Staff · Academic Year 2026–27</div>
+
+   <table class="rg au">
+    <tbody>
+     ${MF.map(([k, l]) =>
+          `<tr>
+       <td style="text-align:left;width:40%">
+        <b>${l}</b>
+       </td>
+       <td style="text-align:left">${esc(m[k]) || "&nbsp;"}</td>
+      </tr>`
+        ).join("")}
+    </tbody>
+   </table>
+  </section>
+ `;
+      }
+
+      const annualPage = () => `
+ <section class="pg">
+  <div class="ph">
+   <b>${COLLEGE}: Annual Staff Attendance Summary 2026–27</b>
+  </div>
+  ${T("rg", AH, annualRows())}
+  ${SIG}
+ </section>
+`;
+
+      const leavePage = () => `
+ <section class="pg">
+  <div class="ph">
+   <b>${COLLEGE}: Leave / On-Duty Record 2026–27</b>
+  </div>
+  ${T("rg au",
+        ["Sr", "Application date", "Staff", "Type", "From", "To", "Days", "Reason", "Approved by", "Remarks"],
+        D.leave.map((r, i) => [
+          i + 1,
+          esc(r.date),
+          esc((D.staff.find(s => s.id === r.staffId) || {}).name || r.staffName),
+          esc(r.type),
+          esc(r.from),
+          esc(r.to),
+          esc(r.days),
+          esc(r.reason),
+          esc(r.approvedBy),
+          esc(r.remarks)
+        ])
+      )}
+  ${SIG}
+ </section>
+`;
+
+
+      $("#doPrint").onclick = () => {
+
+        const button = $("#doPrint");
+
+        const o = {
+          f: $("#pF").value,
+          ts: $("#pTs").checked,
+          grp: $("#pG").value
+        };
+
+        const sc = $("#pSc").value;
+
+        if (!D.staff.length &&
+          !confirm("No staff have been added. Print empty tables?")) {
+          return;
+        }
+
+        // VALIDATE SELECTED PERIOD
+        const selectedMonths = sc === "all"
+          ? MONTHS
+          : [mOf(sc)].filter(Boolean);
+
+        if (!selectedMonths.length) {
+          alert("Please select a valid print period.");
+          return;
+        }
+
+        try {
+
+          // GENERATE PRINT DOCUMENT
+          let printHTML = "";
+
+          if ($("#pCv").checked) {
+            printHTML += coverPage();
+          }
+
+          selectedMonths.forEach(mo => {
+            printHTML += regPage(mo, o);
+          });
+
+          if ($("#pAn").checked) {
+            printHTML += annualPage();
+          }
+
+          if ($("#pLv").checked) {
+            printHTML += leavePage();
+          }
+
+          if (!printHTML.trim()) {
+            alert("No print content generated.");
+            return;
+          }
+
+          // INSERT CONTENT
+          $("#pr").innerHTML = printHTML;
+          console.log("PRINT CONTENT GENERATED:", $("#pr").innerHTML.length);
+          console.log("TOTAL PRINT PAGES:", $("#pr").querySelectorAll(".pg").length);
+          console.log("SELECTED PERIOD:", sc);
+          // VERIFY GENERATED CONTENT
+          if (!$("#pr").querySelector(".pg")) {
+            throw new Error("Print pages could not be generated.");
+          }
+
+          // OPEN BROWSER PRINT DIALOG AFTER DOM UPDATE
+          button.disabled = true;
+          button.textContent = "Preparing register...";
+
+          setTimeout(() => {
+
+            try {
+
+              window.print();
+
+            } finally {
+
+              button.disabled = false;
+              button.textContent = "Print register";
+
+            }
+
+          }, 300);
+
+        } catch (error) {
+
+          console.error("Print register error:", error);
+
+          alert(
+            "Unable to generate print register.\n\n" +
+            error.message
+          );
+
+          button.disabled = false;
+          button.textContent = "Print register";
+        }
+      };
+
+      window.onafterprint = () => {
+
+        $("#pr").innerHTML = "";
+
+        const button = $("#doPrint");
+
+        if (button) {
+          button.disabled = false;
+          button.textContent = "Print register";
+        }
+      };
+
+
+      function parseAttendanceDate(value) {
+        if (!value) return null;
+
+        let dd, mm, yyyy;
+
+        // Supports YYYY-MM-DD (HTML date input)
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          [yyyy, mm, dd] = value.split("-").map(Number);
+        }
+        // Supports DD-MM-YYYY
+        else if (/^\d{2}-\d{2}-\d{4}$/.test(value)) {
+          [dd, mm, yyyy] = value.split("-").map(Number);
+        } else {
+          return null;
+        }
+
+        const date = new Date(yyyy, mm - 1, dd, 12);
+
+        if (
+          date.getFullYear() !== yyyy ||
+          date.getMonth() !== mm - 1 ||
+          date.getDate() !== dd
+        ) {
+          return null;
+        }
+
+        return date;
+      }
+
+      /* =========================================================
+         BULK ATTENDANCE MARKING — FINAL VERSION
+         Academic Year: 2026-27
+         Future Date Marking: ENABLED
+         ========================================================= */
+
+      // 1. RENDER STAFF DROPDOWN
+      function renderBulkStaff() {
+        const select = $("#bulkStaff");
+        if (!select) return;
+
+        const previous = select.value;
+
+        select.innerHTML =
+          `<option value="">Select Staff</option>` +
+          D.staff.map(s =>
+            `<option value="${esc(s.id)}">
+                ${esc(s.name || "(unnamed)")} - ${esc(s.cat)}
+            </option>`
+          ).join("");
+
+        if (D.staff.some(s => s.id === previous)) {
+          select.value = previous;
+        }
+      }
+
+
+      // 2. WRITE ATTENDANCE RECORD
+      function writeMonthAttendance(monthKey, staffId, day, status) {
+
+        if (!D.att[monthKey]) {
+          D.att[monthKey] = {};
+        }
+
+        if (!D.att[monthKey][staffId]) {
+          D.att[monthKey][staffId] = {};
+        }
+
+        if (!D.att[monthKey][staffId][day]) {
+          D.att[monthKey][staffId][day] = {};
+        }
+
+        D.att[monthKey][staffId][day].c = status;
+      }
+
+
+      // 3. BULK ATTENDANCE BUTTON
+      $("#applyBulk").onclick = () => {
+
+        const id = $("#bulkStaff").value;
+        const from = $("#bulkFrom").value;
+        const to = $("#bulkTo").value;
+        const selectedStatus = $("#bulkStatus").value;
+        const message = $("#bulkMessage");
+
+        message.textContent = "";
+
+        // 4. DATE CONVERSION
+        function parseBulkDate(value) {
+
+          if (!value) return null;
+
+          let dd, mm, yyyy;
+
+          // HTML date input: YYYY-MM-DD
+          if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            [yyyy, mm, dd] = value.split("-").map(Number);
+          }
+
+          // DD-MM-YYYY
+          else if (/^\d{2}-\d{2}-\d{4}$/.test(value)) {
+            [dd, mm, yyyy] = value.split("-").map(Number);
+          }
+
+          else {
+            return null;
+          }
+
+          const date = new Date(yyyy, mm - 1, dd, 12);
+
+          if (
+            date.getFullYear() !== yyyy ||
+            date.getMonth() !== mm - 1 ||
+            date.getDate() !== dd
+          ) {
+            return null;
+          }
+
+          return date;
+        }
+
+
+        // 5. BASIC VALIDATION
+        if (!id || !from || !to) {
+          alert("Please select staff and both dates.");
+          return;
+        }
+
+        const startDate = parseBulkDate(from);
+        const endDate = parseBulkDate(to);
+
+        if (!startDate || !endDate) {
+          alert("Invalid date. Please check the selected dates.");
+          return;
+        }
+
+        if (startDate > endDate) {
+          alert("From Date cannot be later than To Date.");
+          return;
+        }
+
+        if (!["P", "A"].includes(selectedStatus)) {
+          alert("Invalid attendance status.");
+          return;
+        }
+
+        const staff = D.staff.find(s => s.id === id);
+
+        if (!staff) {
+          alert("Staff member not found.");
+          return;
+        }
+
+
+        // 6. COLLECT ELIGIBLE DATES
+        const dates = [];
+
+        const skipped = {
+          outsideYear: 0,
+          beforeJoining: 0,
+          holidays: 0
+        };
+
+        for (
+          let date = new Date(startDate);
+          date <= endDate;
+          date.setDate(date.getDate() + 1)
+        ) {
+
+          // Generate internal ISO date: YYYY-MM-DD
+          const dt =
+            date.getFullYear() + "-" +
+            pad(date.getMonth() + 1) + "-" +
+            pad(date.getDate());
+
+          // Generate month key: YYYY-MM
+          const monthKey = dt.slice(0, 7);
+
+          const mo = mOf(monthKey);
+
+          // Check academic year
+          if (!mo) {
+            skipped.outsideYear++;
+            continue;
+          }
+
+          const day = date.getDate();
+
+          // Check staff joining date
+          if (staff.join && dt < staff.join) {
+            skipped.beforeJoining++;
+            continue;
+          }
+
+          // Check Sundays and holidays
+          if (!working(mo, day, hols(mo))) {
+            skipped.holidays++;
+            continue;
+          }
+
+          // Future-date restriction intentionally removed.
+          // Future attendance marking is ENABLED.
+
+          const record = rec(monthKey, staff.id, day);
+
+          dates.push({
+            dt,
+            monthKey,
+            day,
+            record,
+            hasLeave: !!leaveOf(staff.id, dt)
+          });
+        }
+
+
+        // 7. COUNT SKIPPED DATES
+        const skippedCount = Object.values(skipped)
+          .reduce((a, b) => a + b, 0);
+
+
+        // 8. CHECK ELIGIBLE DATES
+        if (!dates.length) {
+
+          alert(
+            "No eligible working days found.\n\n" +
+            "Outside academic year: " + skipped.outsideYear + "\n" +
+            "Before joining: " + skipped.beforeJoining + "\n" +
+            "Sundays / holidays: " + skipped.holidays
+          );
+
+          return;
+        }
+
+
+        // 9. PROTECT EXISTING ATTENDANCE AND LEAVE
+        const protectedDates = dates.filter(x =>
+          x.record.c || x.hasLeave
+        );
+
+        let overwrite = false;
+
+        if (protectedDates.length) {
+
+          overwrite = confirm(
+            protectedDates.length +
+            " date(s) already have attendance or leave records.\n\n" +
+            "OK = Overwrite existing records.\n" +
+            "Cancel = Preserve existing records."
+          );
+        }
+
+        const applicable = dates.filter(x =>
+          overwrite || (!x.record.c && !x.hasLeave)
+        );
+
+        if (!applicable.length) {
+          alert("No eligible unmarked dates available.");
+          return;
+        }
+
+
+        // 10. FINAL CONFIRMATION
+        if (!confirm(
+          "CONFIRM BULK ATTENDANCE\n\n" +
+          "Staff: " + staff.name + "\n" +
+          "From: " + from + "\n" +
+          "To: " + to + "\n" +
+          "Status: " + selectedStatus + "\n" +
+          "Dates to update: " + applicable.length + "\n" +
+          "Skipped dates: " + skippedCount + "\n\n" +
+          "Future-date marking: ENABLED\n\n" +
+          "Proceed?"
+        )) {
+          return;
+        }
+
+
+        // 11. WRITE ATTENDANCE
+        applicable.forEach(x => {
+
+          writeMonthAttendance(
+            x.monthKey,
+            staff.id,
+            x.day,
+            selectedStatus
+          );
+
+        });
+
+
+        // 12. SAVE ATTENDANCE
+        save();
+
+
+        // 13. OPEN FIRST UPDATED DATE
+        const first = applicable[0];
+
+        cm = first.monthKey;
+        cd = first.day;
+
+
+        // 14. REFRESH REGISTERS
+        show("att");
+
+        renderAtt();
+        renderAnnual();
+        renderBulkStaff();
+
+
+        // 15. SUCCESS MESSAGE
+        message.textContent =
+          "Successfully updated " +
+          applicable.length +
+          " working days as " +
+          selectedStatus +
+          ". Skipped: " +
+          skippedCount +
+          " dates.";
+
+        message.style.color = "#116a31";
+        message.style.fontWeight = "700";
+        message.style.marginTop = "12px";
+
+
+        // 16. SUCCESS ALERT
+        alert(
+          "Attendance updated successfully!\n\n" +
+          "Staff: " + staff.name + "\n" +
+          "Status: " + selectedStatus + "\n" +
+          "Updated dates: " + applicable.length + "\n" +
+          "Skipped dates: " + skippedCount
+        );
+
+      };
+
+      /* =========================================================
+         BULK IN/OUT TIME MANAGEMENT
+         Academic Year: 2026-27
+         Supports:
+         - All staff / Specific staff
+         - Current selected month
+         - All 12 months
+         - Custom date range
+         - Fill blank times only
+         - Overwrite existing times
+         - Preserves attendance status and remarks
+      ========================================================= */
+
+
+      /* =========================================================
+         1. RENDER STAFF DROPDOWN
+      ========================================================= */
+
+      function renderBulkTimeStaff() {
+
+        const select = $("#bulkTimeStaff");
+
+        if (!select) return;
+
+        const previous = select.value;
+
+        select.innerHTML =
+          `<option value="all">All Staff Members</option>` +
+          D.staff.map(s =>
+            `<option value="${esc(s.id)}">
+        ${esc(s.name || "(unnamed)")} - ${esc(s.cat)}
+      </option>`
+          ).join("");
+
+        if (
+          previous === "all" ||
+          D.staff.some(s => s.id === previous)
+        ) {
+          select.value = previous || "all";
+        } else {
+          select.value = "all";
+        }
+      }
+
+
+      /* =========================================================
+         2. DATE RANGE VISIBILITY
+      ========================================================= */
+
+      $("#bulkTimePeriod").onchange = () => {
+
+        const custom =
+          $("#bulkTimePeriod").value === "custom";
+
+        $$(".bulk-custom-range").forEach(el => {
+          el.hidden = !custom;
+        });
+
+        $("#bulkTimeMessage").innerHTML = "";
+        $("#bulkTimeMessage").className = "";
+      };
+
+
+      /* =========================================================
+         3. RESET FILTERS
+      ========================================================= */
+
+      $("#resetBulkTime").onclick = () => {
+
+        $("#bulkTimeStaff").value = "all";
+        $("#bulkTimePeriod").value = "current";
+        $("#bulkTimeMode").value = "blank";
+
+        $("#bulkTimeFrom").value = "";
+        $("#bulkTimeTo").value = "";
+
+        $$(".bulk-custom-range").forEach(el => {
+          el.hidden = true;
+        });
+
+        $("#bulkTimeMessage").innerHTML = "";
+        $("#bulkTimeMessage").className = "";
+
+      };
+
+
+      /* =========================================================
+         4. MAIN BULK TIME UPDATE
+      ========================================================= */
+
+      $("#applyBulkTime").onclick = () => {
+
+        const staffSelection = $("#bulkTimeStaff").value;
+        const period = $("#bulkTimePeriod").value;
+        const mode = $("#bulkTimeMode").value;
+
+        const message = $("#bulkTimeMessage");
+
+        message.innerHTML = "";
+        message.className = "";
+
+        /* -----------------------------------------------
+           A. VALIDATE STAFF
+        ----------------------------------------------- */
+
+        let selectedStaff = [];
+
+        if (staffSelection === "all") {
+
+          selectedStaff = [...D.staff];
+
+        } else {
+
+          const staff = D.staff.find(
+            s => s.id === staffSelection
+          );
+
+          if (staff) {
+            selectedStaff = [staff];
+          }
+
+        }
+
+        if (!selectedStaff.length) {
+
+          message.textContent =
+            "Please add or select at least one staff member.";
+
+          message.className = "error";
+
+          return;
+        }
+
+
+        /* -----------------------------------------------
+           B. DETERMINE DATE RANGE
+        ----------------------------------------------- */
+
+        let startDate;
+        let endDate;
+
+        if (period === "current") {
+
+          // Currently selected attendance month
+
+          const mo = mOf(cm);
+
+          if (!mo) {
+            alert("Invalid selected attendance month.");
+            return;
+          }
+
+          startDate = new Date(mo.y, mo.m - 1, 1, 12);
+          endDate = new Date(mo.y, mo.m, 0, 12);
+
+        }
+
+        else if (period === "year") {
+
+          // All 12 months: April 2026 - March 2027
+
+          const first = MONTHS[0];
+          const last = MONTHS[MONTHS.length - 1];
+
+          startDate = new Date(
+            first.y,
+            first.m - 1,
+            1,
+            12
+          );
+
+          endDate = new Date(
+            last.y,
+            last.m,
+            0,
+            12
+          );
+
+        }
+
+        else if (period === "custom") {
+
+          startDate = parseAttendanceDate(
+            $("#bulkTimeFrom").value
+          );
+
+          endDate = parseAttendanceDate(
+            $("#bulkTimeTo").value
+          );
+
+          if (!startDate || !endDate) {
+
+            alert("Please select valid From and To dates.");
+
+            return;
+          }
+
+          if (startDate > endDate) {
+
+            alert("From Date cannot be later than To Date.");
+
+            return;
+          }
+
+        }
+
+        else {
+
+          alert("Invalid date range selection.");
+
+          return;
+        }
+
+
+        /* -----------------------------------------------
+           C. COLLECT UPDATE INFORMATION
+        ----------------------------------------------- */
+
+        const updates = [];
+
+        const skipped = {
+          outsideYear: 0,
+          beforeJoining: 0,
+          holidays: 0,
+          leave: 0,
+          alreadyComplete: 0
+        };
+
+        const rangeStart = new Date(
+          MONTHS[0].y,
+          MONTHS[0].m - 1,
+          1,
+          12
+        );
+
+        const lastMonth = MONTHS[MONTHS.length - 1];
+
+        const rangeEnd = new Date(
+          lastMonth.y,
+          lastMonth.m,
+          0,
+          12
+        );
+
+
+        /* -----------------------------------------------
+           D. PROCESS EACH STAFF MEMBER
+        ----------------------------------------------- */
+
+        selectedStaff.forEach(staff => {
+
+          // Individual timings override category timings
+
+          const sh = shift(staff);
+
+          const defaultIn = sh.i;
+          const defaultOut = sh.o;
+
+          if (
+            tm(defaultIn) === null ||
+            tm(defaultOut) === null
+          ) {
+            skipped.alreadyComplete++;
+            return;
+          }
+
+          // Traverse the selected date range
+
+          for (
+            let date = new Date(startDate);
+            date <= endDate;
+            date.setDate(date.getDate() + 1)
+          ) {
+
+            const dt =
+              date.getFullYear() + "-" +
+              pad(date.getMonth() + 1) + "-" +
+              pad(date.getDate());
+
+            // Check academic year
+
+            if (
+              date < rangeStart ||
+              date > rangeEnd
+            ) {
+              skipped.outsideYear++;
+              continue;
+            }
+
+            const monthKey = dt.slice(0, 7);
+
+            const mo = mOf(monthKey);
+
+            if (!mo) {
+              skipped.outsideYear++;
+              continue;
+            }
+
+            const day = date.getDate();
+
+            // Check joining date
+
+            if (staff.join && dt < staff.join) {
+
+              skipped.beforeJoining++;
+              continue;
+            }
+
+            // Skip Sundays and configured holidays
+
+            if (!working(mo, day, hols(mo))) {
+
+              skipped.holidays++;
+              continue;
+            }
+
+            // Skip dates covered by approved leave / OD entries
+
+            if (leaveOf(staff.id, dt)) {
+
+              skipped.leave++;
+              continue;
+            }
+
+            // Retrieve existing attendance record
+
+            const record = rec(
+              monthKey,
+              staff.id,
+              day
+            );
+
+            let newIn;
+            let newOut;
+
+            if (mode === "blank") {
+
+              // Fill only missing individual time fields
+
+              newIn = record.i || defaultIn;
+              newOut = record.o || defaultOut;
+
+              // Both fields already exist
+
+              if (record.i && record.o) {
+
+                skipped.alreadyComplete++;
+                continue;
+              }
+
+            }
+
+            else if (mode === "overwrite") {
+
+              // Replace both existing time fields
+
+              newIn = defaultIn;
+              newOut = defaultOut;
+
+            }
+
+            else {
+
+              alert("Invalid time update mode.");
+              return;
+            }
+
+            updates.push({
+              monthKey,
+              staffId: staff.id,
+              day,
+              date: dt,
+              oldIn: record.i || "",
+              oldOut: record.o || "",
+              newIn,
+              newOut,
+              name: staff.name || "(unnamed)"
+            });
+
+          }
+
+        });
+
+
+        /* -----------------------------------------------
+           E. CHECK AVAILABLE UPDATES
+        ----------------------------------------------- */
+
+        const skippedTotal = Object.values(skipped)
+          .reduce((a, b) => a + b, 0);
+
+        if (!updates.length) {
+
+          message.innerHTML =
+            "<b>No updates required.</b><br>" +
+            "All selected dates are already complete or excluded.<br>" +
+            "Skipped dates: " + skippedTotal;
+
+          message.className = "error";
+
+          return;
+        }
+
+
+        /* -----------------------------------------------
+           F. CONFIRMATION
+        ----------------------------------------------- */
+
+        const modeText =
+          mode === "blank"
+            ? "Fill blank times only"
+            : "Overwrite all existing times";
+
+        const periodText =
+          period === "current"
+            ? validMonth().label
+            : period === "year"
+              ? "April 2026 - March 2027 (12 months)"
+              : $("#bulkTimeFrom").value +
+              " to " +
+              $("#bulkTimeTo").value;
+
+        const staffText =
+          staffSelection === "all"
+            ? "All Staff (" + selectedStaff.length + ")"
+            : selectedStaff[0].name;
+
+        const confirmed = confirm(
+
+          "BULK IN/OUT TIME UPDATE\n\n" +
+
+          "Staff: " + staffText + "\n" +
+          "Period: " + periodText + "\n" +
+          "Mode: " + modeText + "\n\n" +
+
+          "Eligible date records: " + updates.length + "\n\n" +
+
+          "Skipped records:\n" +
+          "Outside academic year: " + skipped.outsideYear + "\n" +
+          "Before joining date: " + skipped.beforeJoining + "\n" +
+          "Sundays / holidays: " + skipped.holidays + "\n" +
+          "Leave / OD dates: " + skipped.leave + "\n" +
+          "Already complete: " + skipped.alreadyComplete + "\n\n" +
+
+          "Attendance statuses and remarks will remain unchanged.\n\n" +
+
+          "Do you want to proceed?"
+
+        );
+
+        if (!confirmed) return;
+
+
+        /* -----------------------------------------------
+           G. APPLY TIME UPDATES
+        ----------------------------------------------- */
+
+        updates.forEach(x => {
+
+          if (!D.att[x.monthKey]) {
+            D.att[x.monthKey] = {};
+          }
+
+          if (!D.att[x.monthKey][x.staffId]) {
+            D.att[x.monthKey][x.staffId] = {};
+          }
+
+          if (!D.att[x.monthKey][x.staffId][x.day]) {
+            D.att[x.monthKey][x.staffId][x.day] = {};
+          }
+
+          const record =
+            D.att[x.monthKey][x.staffId][x.day];
+
+          // Update ONLY In and Out times
+
+          record.i = x.newIn;
+          record.o = x.newOut;
+
+          // Do not modify:
+          // record.c     (attendance status)
+          // record.remark (remarks)
+
+        });
+
+
+        /* -----------------------------------------------
+           H. SAVE ONCE
+        ----------------------------------------------- */
+
+        save();
+
+
+        /* -----------------------------------------------
+           I. REFRESH REGISTERS
+        ----------------------------------------------- */
+
+        redraw();
+        renderAnnual();
+
+        renderBulkStaff();
+        renderBulkTimeStaff();
+
+
+        /* -----------------------------------------------
+           J. SUCCESS MESSAGE
+        ----------------------------------------------- */
+
+        message.innerHTML =
+
+          "<b>In/Out timings updated successfully.</b><br>" +
+
+          "Staff processed: " + selectedStaff.length + "<br>" +
+
+          "Date records updated: " + updates.length + "<br>" +
+
+          "Mode: " + modeText + "<br>" +
+
+          "Skipped records: " + skippedTotal + "<br>" +
+
+          "Attendance statuses and remarks preserved.";
+
+        message.className = "success";
+
+        alert(
+
+          "BULK TIME UPDATE COMPLETED\n\n" +
+
+          "Staff processed: " + selectedStaff.length + "\n" +
+
+          "Updated date records: " + updates.length + "\n" +
+
+          "Skipped records: " + skippedTotal + "\n\n" +
+
+          "Attendance statuses and remarks preserved."
+
+        );
+
+      };
+
+
+      /* =========================================================
+         5. INITIALIZE BULK TIME STAFF DROPDOWN
+      ========================================================= */
+
+
+
+
+      // 17. INITIALIZE STAFF DROPDOWN
+      renderBulkStaff();
+      renderBulkTimeStaff();
+
+      /* =========================================================
+         21. INITIALIZATION
+      ========================================================= */
+
+      function init() {
+
+        renderMeta();
+        renderRules();
+        renderStaff();
+        renderAtt();
+        renderLeave();
+        renderAnnual();
+
+      }
+
+      init();
+
+    })();
+  </script>
+
+</body>
+
+</html>
